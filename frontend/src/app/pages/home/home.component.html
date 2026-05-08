@@ -1,0 +1,481 @@
+<!-- NAVBAR -->
+<nav class="navbar-custom" id="navbar">
+  <a class="navbar-logo" [routerLink]="['/home']">
+    <div class="logo-icon">🌿</div>
+    <span>Anti</span>GaspiCI
+  </a>
+  <ul class="navbar-links">
+    <li><a href="#">Fonctionnement</a></li>
+    <li><a [routerLink]="['/annonces']">Annonces</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="navbar-actions">
+    @if (auth.currentUser()) {
+      <a [routerLink]="['/dashboard']" class="btn-dark">Mon espace</a>
+    } @else {
+      <a [routerLink]="['/connexion']" class="btn-ghost">Connexion</a>
+      <a [routerLink]="['/inscription']" class="btn-dark">S'inscrire</a>
+    }
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Côte d'Ivoire · Économie Circulaire
+      </div>
+      <h1 class="hero-title">
+        Transformez vos<br>
+        <span class="hl">surplus</span> en<br>
+        <span class="hl-o">opportunités</span>
+      </h1>
+      <p class="hero-sub">
+        AntiGaspiCI connecte restaurants, marchés et producteurs aux acheteurs — dons, ventes à prix réduit, alimentation animale. Moins de gaspillage, plus d'impact.
+      </p>
+      <div class="hero-cta">
+        <a [routerLink]="['/inscription']" class="btn-orange">
+          <i class="fas fa-rocket"></i> Commencer gratuitement
+        </a>
+        <a [routerLink]="['/annonces']" class="btn-glass">
+          <i class="fas fa-search"></i> Explorer les annonces
+        </a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-avs">
+          <div class="proof-av" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">👨🏿‍🌾</div>
+          <div class="proof-av" style="background:linear-gradient(135deg,#dc2626,#f87171)">👩🏾‍🍳</div>
+          <div class="proof-av" style="background:linear-gradient(135deg,#2563eb,#60a5fa)">🧑🏽‍💼</div>
+          <div class="proof-av" style="background:linear-gradient(135deg,#d97706,#fbbf24)">👩🏿</div>
+        </div>
+        <div class="proof-txt">
+          <strong>+500 membres</strong> déjà actifs<br>en Côte d'Ivoire
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="notif-float">
+        <div class="nf-ico">🎉</div>
+        <div>
+          <div class="nf-title">Nouvelle réservation</div>
+          <div class="nf-sub">Mangues · Adjamé</div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="pcard">
+          <div class="pcard-top">
+            <div class="pcard-ico" style="background:#dcfce7">🍎</div>
+            <span class="pbadge don">Don gratuit</span>
+          </div>
+          <div class="pcard-title">Cageots de mangues fraîches</div>
+          <div class="pcard-sub">Marché Adjamé · 15 kg</div>
+          <div class="pcard-foot">
+            <span class="pprice free">Gratuit</span>
+            <span class="ploc"><i class="fas fa-map-marker-alt"></i> Adjamé</span>
+          </div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-top">
+            <div class="pcard-ico" style="background:#fef9c3">🍞</div>
+            <span class="pbadge vente">Vente</span>
+          </div>
+          <div class="pcard-title">Pain invendu du jour</div>
+          <div class="pcard-sub">Boulangerie Plateau · 8 unités</div>
+          <div class="pcard-foot">
+            <span class="pprice paid">500 FCFA</span>
+            <span class="ploc"><i class="fas fa-map-marker-alt"></i> Plateau</span>
+          </div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-top">
+            <div class="pcard-ico" style="background:#ffe4e6">🥛</div>
+            <span class="pbadge urgent"><i class="fas fa-fire"></i> Urgent · 3h</span>
+          </div>
+          <div class="pcard-title">Lait frais excédentaire</div>
+          <div class="pcard-sub">Ferme Tiassalé · 20 L</div>
+          <div class="pcard-foot">
+            <span class="pprice paid">1 200 FCFA</span>
+            <span class="ploc"><i class="fas fa-map-marker-alt"></i> Yopougon</span>
+          </div>
+        </div>
+      </div>
+      <div class="impact-pill">
+        <div class="ip-ico">🌱</div>
+        <div class="ip-txt">
+          <strong>12.4 tonnes</strong>de CO2 évité ce mois
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    @for (t of ticks; track t) {
+      <span class="t-item"><span class="t-dot"></span>{{ t }}</span>
+    }
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats-sec">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-ico">📦</div>
+      <div class="stat-num">{{ annonces().length || 48 }}</div>
+      <div class="stat-lbl">Annonces actives</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico">🏪</div>
+      <div class="stat-num">120</div>
+      <div class="stat-lbl">Fournisseurs inscrits</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico">🤝</div>
+      <div class="stat-num">340</div>
+      <div class="stat-lbl">Échanges réalisés</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico">🗂️</div>
+      <div class="stat-num">8</div>
+      <div class="stat-lbl">Catégories</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-sec">
+  <div class="how-inner">
+    <div class="how-hdr reveal">
+      <div class="sec-tag"><div class="sec-line"></div>Fonctionnement</div>
+      <h2 class="sec-title">Simple, rapide, <span class="hl">efficace.</span></h2>
+      <p class="sec-sub">De l'inscription à l'échange en quelques minutes. Une plateforme pensée pour la Côte d'Ivoire.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-bub" style="background:#dbeafe">
+          <i class="fas fa-user-plus" style="color:#2563eb"></i>
+          <div class="step-n">1</div>
+        </div>
+        <div class="step-t">S'inscrire</div>
+        <p class="step-d">Créez votre compte gratuit — fournisseur (restaurant, marché, producteur) ou acheteur (particulier, association, éleveur).</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-bub" style="background:#dcfce7">
+          <i class="fas fa-bullhorn" style="color:#16a34a"></i>
+          <div class="step-n">2</div>
+        </div>
+        <div class="step-t">Publier</div>
+        <p class="step-d">Publiez vos surplus en temps réel : photo, quantité, prix, localisation. Visible instantanément sur la plateforme.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-bub" style="background:#fef9c3">
+          <i class="fas fa-search" style="color:#d97706"></i>
+          <div class="step-n">3</div>
+        </div>
+        <div class="step-t">Trouver</div>
+        <p class="step-d">Cherchez par catégorie, ville ou type d'offre. Les alertes personnalisées vous préviennent en temps réel.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-bub" style="background:#f3e8ff">
+          <i class="fas fa-handshake" style="color:#9333ea"></i>
+          <div class="step-n">4</div>
+        </div>
+        <div class="step-t">Échanger</div>
+        <p class="step-d">Réservez, discutez via la messagerie intégrée et organisez la collecte. Simple, sécurisé et traçable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOUTIQUE -->
+<section class="shop-sec">
+  <div class="shop-inner">
+    <div class="shop-hdr reveal">
+      <div>
+        <div class="sec-tag"><div class="sec-line"></div>Boutique en ligne</div>
+        <h2 class="sec-title">Surplus disponibles <span class="hl">maintenant</span></h2>
+      </div>
+      <a [routerLink]="['/annonces']" class="btn-all">
+        Tout voir <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="shop-grid">
+      @if (annonces().length > 0) {
+        @for (a of annonces(); track a.id) {
+          <div class="shop-card reveal">
+            <div class="s-img">
+              @if (getAnnonceImage(a)) {
+                <img [src]="getAnnonceImage(a)" [alt]="a.titre">
+              } @else {
+                <div class="s-emoji">🌿</div>
+              }
+              <span class="s-type" [ngClass]="typeCss[a.type_offre] || 'type-don'">{{ typeLabel[a.type_offre] || a.type_offre }}</span>
+            </div>
+            <div class="s-body">
+              <div class="s-title">{{ a.titre }}</div>
+              <div class="s-seller">
+                <div class="s-av">{{ (a.user?.prenom || 'V').charAt(0).toUpperCase() }}</div>
+                <div>
+                  @if (a.user?.nom_structure) {
+                    <div class="s-seller-company"><i class="fas fa-store"></i> {{ a.user.nom_structure }}</div>
+                  }
+                  <div class="s-seller-name">{{ a.user?.prenom || '—' }} {{ a.user?.nom || '' }}</div>
+                </div>
+              </div>
+              <div class="s-meta">
+                <span><i class="fas fa-map-marker-alt"></i> {{ a.adresse_collecte || 'Abidjan' }}</span>
+                <span><i class="fas fa-weight"></i> {{ a.quantite }} {{ a.unite }}</span>
+                @if (a.categorie) {
+                  <span><i class="fas fa-tag"></i> {{ a.categorie.nom }}</span>
+                }
+              </div>
+              <div class="s-foot">
+                @if (a.type_offre === 'don') {
+                  <div class="s-price free">Gratuit</div>
+                } @else if (a.prix > 0) {
+                  <div class="s-price">{{ a.prix | number:'1.0-0' }} <span class="fcfa">FCFA</span></div>
+                } @else {
+                  <div class="s-price" style="color:#9ca3af;font-size:.88rem;">À discuter</div>
+                }
+                <a [routerLink]="['/annonces', a.id]" class="s-btn">Voir <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        }
+      } @else {
+        @for (d of demos; track d.t) {
+          <div class="shop-card reveal">
+            <div class="s-img">
+              <div class="s-emoji">{{ d.e }}</div>
+              <span class="s-type {{ d.tc }}">{{ d.tl }}</span>
+              @if (d.u) {
+                <span class="s-urgent"><i class="fas fa-fire"></i> 3h</span>
+              }
+            </div>
+            <div class="s-body">
+              <div class="s-title">{{ d.t }}</div>
+              <div class="s-seller">
+                <div class="s-av">{{ d.p.charAt(0).toUpperCase() }}</div>
+                <div>
+                  <div class="s-seller-company"><i class="fas fa-store"></i> {{ d.v }}</div>
+                  <div class="s-seller-name">{{ d.p }}</div>
+                </div>
+              </div>
+              <div class="s-meta">
+                <span><i class="fas fa-map-marker-alt"></i> {{ d.l }}</span>
+                <span><i class="fas fa-weight"></i> {{ d.q }}</span>
+                <span><i class="fas fa-tag"></i> {{ d.c }}</span>
+              </div>
+              <div class="s-foot">
+                @if (d.pr) {
+                  <div class="s-price">{{ d.pr }} <span class="fcfa">FCFA</span></div>
+                } @else {
+                  <div class="s-price free">Gratuit</div>
+                }
+                <a [routerLink]="['/connexion']" class="s-btn">Voir <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats-sec">
+  <div class="cats-inner">
+    <div class="reveal">
+      <div class="sec-tag"><div class="sec-line"></div>Catégories</div>
+      <h2 class="sec-title">Explorer par <span class="hl">catégorie</span></h2>
+      <p class="sec-sub">Trouvez exactement ce que vous cherchez parmi toutes les catégories de surplus alimentaires disponibles.</p>
+    </div>
+    <div class="cats-grid">
+      <a [routerLink]="['/annonces']" [queryParams]="{categorie:'fruits'}" class="cat-card reveal">
+        <div class="cat-ico">🍎</div>
+        <div class="cat-nm">Fruits & Légumes</div>
+        <div class="cat-ct">24 offres</div>
+      </a>
+      <a [routerLink]="['/annonces']" [queryParams]="{categorie:'laitiers'}" class="cat-card reveal">
+        <div class="cat-ico">🥛</div>
+        <div class="cat-nm">Produits Laitiers</div>
+        <div class="cat-ct">12 offres</div>
+      </a>
+      <a [routerLink]="['/annonces']" [queryParams]="{categorie:'pain'}" class="cat-card reveal">
+        <div class="cat-ico">🍞</div>
+        <div class="cat-nm">Pain & Pâtisserie</div>
+        <div class="cat-ct">18 offres</div>
+      </a>
+      <a [routerLink]="['/annonces']" [queryParams]="{categorie:'cereales'}" class="cat-card reveal">
+        <div class="cat-ico">🌾</div>
+        <div class="cat-nm">Céréales</div>
+        <div class="cat-ct">31 offres</div>
+      </a>
+      <a [routerLink]="['/annonces']" [queryParams]="{categorie:'viande'}" class="cat-card reveal">
+        <div class="cat-ico">🥩</div>
+        <div class="cat-nm">Viande & Poisson</div>
+        <div class="cat-ct">9 offres</div>
+      </a>
+      <a [routerLink]="['/annonces']" [queryParams]="{categorie:'boissons'}" class="cat-card reveal">
+        <div class="cat-ico">🧃</div>
+        <div class="cat-nm">Boissons</div>
+        <div class="cat-ct">15 offres</div>
+      </a>
+      <a [routerLink]="['/annonces']" [queryParams]="{categorie:'epicerie'}" class="cat-card reveal">
+        <div class="cat-ico">🫙</div>
+        <div class="cat-nm">Épicerie</div>
+        <div class="cat-ct">22 offres</div>
+      </a>
+      <a [routerLink]="['/annonces']" [queryParams]="{categorie:'animal'}" class="cat-card reveal">
+        <div class="cat-ico">🐾</div>
+        <div class="cat-nm">Alimentation Animale</div>
+        <div class="cat-ct">7 offres</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact-sec">
+  <div class="impact-glow"></div>
+  <div class="impact-inner">
+    <div class="impact-left reveal">
+      <div class="sec-tag"><div class="sec-line"></div>Notre Impact</div>
+      <h2 class="sec-title">Ensemble, on fait<br><span style="color:#4ade80">la différence.</span></h2>
+      <p class="sec-sub">Chaque échange sur AntiGaspiCI contribue à réduire les émissions de CO2 et à nourrir plus de familles en Côte d'Ivoire.</p>
+      <a [routerLink]="['/inscription']" class="btn-orange" style="margin-top:26px;display:inline-flex;">
+        Rejoindre le mouvement <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="impact-grid">
+      @for (imp of impacts; track imp.n) {
+        <div class="imp-card reveal">
+          <div class="imp-em">{{ imp.e }}</div>
+          <div class="imp-num">{{ imp.n }}</div>
+          <div class="imp-lbl">{{ imp.l }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec">
+  <div class="testi-inner">
+    <div class="testi-hdr reveal">
+      <div class="sec-tag" style="justify-content:center"><div class="sec-line"></div>Témoignages<div class="sec-line"></div></div>
+      <h2 class="sec-title">Ce qu'ils <span class="hl">disent</span></h2>
+      <p class="sec-sub">Des membres actifs partagent leur expérience avec AntiGaspiCI.</p>
+    </div>
+    <div class="testi-grid">
+      @for (t of testimonials; track t.name) {
+        <div class="testi-card reveal">
+          <div class="t-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="t-quote">{{ t.q }}</p>
+          <div class="t-author">
+            <div class="t-av" [style.background]="t.bg || null">{{ t.av }}</div>
+            <div>
+              <div class="t-name">{{ t.name }}</div>
+              <div class="t-role">{{ t.role }}</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-inner">
+    <div class="cta-badge"><i class="fas fa-leaf"></i> Rejoignez le mouvement</div>
+    <h2 class="cta-title">Moins de gaspillage.<br>Plus d'impact.</h2>
+    <p class="cta-sub">Des centaines de fournisseurs et d'acheteurs échangent leurs surplus chaque jour en Côte d'Ivoire. Inscrivez-vous gratuitement et rejoignez-les.</p>
+    <a [routerLink]="['/inscription']" class="btn-white">
+      <i class="fas fa-rocket"></i> Créer mon compte gratuit
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">🌿 AntiGaspiCI</div>
+      <p class="f-tag">La plateforme collaborative de réduction du gaspillage alimentaire en Côte d'Ivoire. Connectons surplus et besoins.</p>
+      <div class="f-social">
+        <a href="#" class="fsoc"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="fsoc"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="fsoc"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="fsoc"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h5>Plateforme</h5>
+      <ul class="f-links">
+        <li><a [routerLink]="['/annonces']">Annonces</a></li>
+        <li><a href="#">Fonctionnement</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Mon compte</h5>
+      <ul class="f-links">
+        <li><a [routerLink]="['/connexion']">Connexion</a></li>
+        <li><a [routerLink]="['/inscription']">Inscription</a></li>
+        @if (auth.currentUser()) {
+          <li><a [routerLink]="['/dashboard']">Dashboard</a></li>
+        }
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Alertes & Actus</h5>
+      <p style="font-size:.8rem;line-height:1.62;margin-bottom:10px;color:#6b7280;">Recevez les meilleures offres près de chez vous.</p>
+      <div class="nl-wrap">
+        <input type="email" class="nl-input" placeholder="votre&#64;email.com">
+        <button class="nl-btn">OK</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <div class="f-copy">© 2026 AntiGaspiCI — Côte d'Ivoire. Tous droits réservés.</div>
+    <div class="f-legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Confidentialité</a>
+      <a href="#">CGU</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CHAT FAB -->
+<button id="chat-fab" (click)="toggleChat()" title="Assistant AntiGaspiCI">💬</button>
+<div id="chat-window" [class.open]="chatOpen">
+  <div id="chat-header">
+    <div>
+      <div class="title">🌿 Assistant AntiGaspiCI</div>
+      <div class="subtitle">Posez-moi toutes vos questions</div>
+    </div>
+    <button id="chat-close" (click)="toggleChat()">✕</button>
+  </div>
+  <div id="chat-messages">
+    <div class="chat-msg bot">Bonjour ! Je suis l'assistant d'AntiGaspiCI 🌿<br>Comment puis-je vous aider ?</div>
+  </div>
+  <div id="chat-form">
+    <textarea id="chat-input" placeholder="Écrivez votre message..." rows="1"></textarea>
+    <button id="chat-send" type="button">Envoyer</button>
+  </div>
+</div>
