@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: antigaspi-backend
+    runtime: image
+    repo: https://github.com/YANIXX35/yao_2026
+    rootDir: backend
+    buildCommand: ""
+    startCommand: bash start.sh
+    envVars:
+      - key: APP_NAME
+        value: AntiGaspiCI
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        value: https://antigaspi-backend.onrender.com
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: antigaspi-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: antigaspi-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: antigaspi-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: antigaspi-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: antigaspi-db
+          property: password
+      - key: SESSION_DRIVER
+        value: cookie
+      - key: CACHE_STORE
+        value: array
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: SANCTUM_STATEFUL_DOMAINS
+        value: antigaspi-frontend.vercel.app
+      - key: SESSION_DOMAIN
+        value: .vercel.app
+      - key: GEMINI_API_KEY
+        sync: false
+
+databases:
+  - name: antigaspi-db
+    databaseName: antigaspi
+    user: antigaspi
+    plan: free

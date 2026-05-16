@@ -13,7 +13,9 @@ return [
      * En production, remplace '*' par l'URL exacte du frontend Angular.
      * Ex: 'allowed_origins' => ['https://antigaspi-front.vercel.app']
      */
-    'allowed_origins' => ['*'],
+    'allowed_origins' => env('APP_ENV') === 'production'
+        ? [env('FRONTEND_URL', 'https://antigaspi-ci.vercel.app')]
+        : ['*'],
 
     'allowed_origins_patterns' => [],
 
